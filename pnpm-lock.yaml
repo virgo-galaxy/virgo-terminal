@@ -39,20 +39,20 @@ importers:
   apps/playground:
     dependencies:
       '@virgo-design/fonts':
-        specifier: 0.1.1
-        version: 0.1.1
+        specifier: 0.1.2
+        version: 0.1.2
       '@virgo-design/icons':
-        specifier: 0.1.3
-        version: 0.1.3(react@19.3.1)
+        specifier: 0.1.4
+        version: 0.1.4(react@19.3.1)
       '@virgo-design/themes':
-        specifier: 0.1.1
-        version: 0.1.1
+        specifier: 0.1.3
+        version: 0.1.3
       '@virgo-design/tokens':
-        specifier: 0.1.1
-        version: 0.1.1
+        specifier: 0.1.3
+        version: 0.1.3
       '@virgo-design/ui':
-        specifier: 0.1.1
-        version: 0.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.1.3
+        version: 0.1.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@virgo-nsh/highlighter':
         specifier: 0.1.1
         version: 0.1.1
@@ -650,36 +650,31 @@ packages:
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
-  '@virgo-design/colors@0.1.1':
-    resolution: {integrity: sha512-Fz11yn4USajj7n8mnpSRSw0Yk996fRJ4cc369m6zjeQO4b//dJoGKEPGXSa5UM4jtD+pyWrfF0kO6j759NdZzg==}
+  '@virgo-design/colors@0.1.3':
+    resolution: {integrity: sha512-7y9WIU5bfkTkZh3jUT/i57FBr76N2ZxUCDd2cVI3qT+1v9y4qWQDiRR8wXmXTsmtbV3dHUI1jEvn+JKC96NFjw==}
 
-  '@virgo-design/fonts@0.1.1':
-    resolution: {integrity: sha512-CMdOsURg12Vvrfgoqxha24097qZhtf9EIhkD7bjgtzkucuKu+GqrPoj5iYf38h9+hd9Mff+YQLdxBVLJ8D6KmQ==}
+  '@virgo-design/fonts@0.1.2':
+    resolution: {integrity: sha512-k1ORH32bRg8udLMznX/3MujyFq+C6R2dPvsel3TjMuJbTdrBBQQpofUAXy7m0QOHEUC++0S9jDq1RQy1s7JHlg==}
 
-  '@virgo-design/icons@0.1.1':
-    resolution: {integrity: sha512-estczJv3XbA8U/F1WgBbjuxqywvbMwy2GUo/CsxhZB2obUyk0VYxlD1n7G1PirwASuRPJAbaL25UtMG4hATM7Q==}
+  '@virgo-design/icons@0.1.4':
+    resolution: {integrity: sha512-JM3S2u/zuSyFV3PyjQPYxICQVtEhyVJ70cOJRbiGghlhfp/CeTlaeVM+zfYX0b+ATn40NRMeoXmqrteufqN3pg==}
     peerDependencies:
       react: '>=18.0.0'
 
-  '@virgo-design/icons@0.1.3':
-    resolution: {integrity: sha512-3uyPnReW+D0DFBRTVxbnIPtrIcsLqqkqw/bRaOyfVnTcNnihPD5ZmU21XMXmq8z2OA2ajQRg6bEpKGK7TRdlTQ==}
-    peerDependencies:
-      react: '>=18.0.0'
-
-  '@virgo-design/primitives@0.1.1':
-    resolution: {integrity: sha512-k82QC9D4KCoB1GvPawFzQGyT5jHRx1l2t5oXwiP4lEDIxa+IKE/nCrJhgznf7RQ/VF1mGHoFd/f+nqO+3MOcTw==}
+  '@virgo-design/primitives@0.1.3':
+    resolution: {integrity: sha512-PzMp44GSvdamychvtUZN1GAVpItDbc4ssm672bAzOnwOgcz+dIsfKqLWRj92Y+uM3i3oM/ocB3lUYjhxaHMJqg==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
 
-  '@virgo-design/themes@0.1.1':
-    resolution: {integrity: sha512-sAOW8qGe1Vo1xNfkFB4t1gJ1MuvwFYy+VpQ601iEijps3Zo0kUxqSmNzeZfNfUB//nkTUW8hnLrrrSKwhOTESQ==}
+  '@virgo-design/themes@0.1.3':
+    resolution: {integrity: sha512-2q3PQNDVrkYMpViR+5BMb36iClfzwOMmDDdhAUPpfOgdgSVDcWcg5nkZKGXyZrsFobqQU1RnUQeeW6lmGaQQlQ==}
 
-  '@virgo-design/tokens@0.1.1':
-    resolution: {integrity: sha512-is9G8EsiMoxCtDnGhy/CFulIGgxnjh5JsKIhUIYBwqXBuQ4pnvmz4/Z4MWsFCuxHmE+XfIB4cC7JnwHIlBGbIA==}
+  '@virgo-design/tokens@0.1.3':
+    resolution: {integrity: sha512-0ryLvRWLsMnnYU8uOTnQHPOzFOitdwPtbqyJv0fEFLip5Tf1o4MxuvC0ws+FakWpqnyNocS1a38iCjYF4/e7KQ==}
 
-  '@virgo-design/ui@0.1.1':
-    resolution: {integrity: sha512-jE8Nc8yDzq2Dm/BllfXnM7Y8276kxKwilWEcn2ZVkh9FBOk4imRhltCrlaHu5eVPrqREUdtFedDzd2KsIQgxAw==}
+  '@virgo-design/ui@0.1.3':
+    resolution: {integrity: sha512-t7BqL4DHgR4KMqbOmgUzjhC5f6lnvmduXG6XfbbuzdOv8uG/j3YsMTX50X45C4Dg2WTg2HBSQA3uq+PezSEXGw==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -2194,9 +2189,9 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@virgo-design/colors@0.1.1': {}
+  '@virgo-design/colors@0.1.3': {}
 
-  '@virgo-design/fonts@0.1.1':
+  '@virgo-design/fonts@0.1.2':
     dependencies:
       '@fontsource-variable/figtree': 5.3.0
       '@fontsource-variable/geist-mono': 5.3.0
@@ -2214,33 +2209,29 @@ snapshots:
       '@fontsource-variable/red-hat-mono': 5.3.0
       '@fontsource-variable/source-code-pro': 5.3.1
 
-  '@virgo-design/icons@0.1.1(react@19.3.1)':
+  '@virgo-design/icons@0.1.4(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
-  '@virgo-design/icons@0.1.3(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-
-  '@virgo-design/primitives@0.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@virgo-design/primitives@0.1.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@virgo-design/themes@0.1.1':
+  '@virgo-design/themes@0.1.3':
     dependencies:
-      '@virgo-design/tokens': 0.1.1
+      '@virgo-design/tokens': 0.1.3
 
-  '@virgo-design/tokens@0.1.1':
+  '@virgo-design/tokens@0.1.3':
     dependencies:
-      '@virgo-design/colors': 0.1.1
-      '@virgo-design/fonts': 0.1.1
+      '@virgo-design/colors': 0.1.3
+      '@virgo-design/fonts': 0.1.2
 
-  '@virgo-design/ui@0.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@virgo-design/ui@0.1.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@virgo-design/icons': 0.1.1(react@19.3.1)
-      '@virgo-design/primitives': 0.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@virgo-design/tokens': 0.1.1
+      '@virgo-design/icons': 0.1.4(react@19.3.1)
+      '@virgo-design/primitives': 0.1.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@virgo-design/tokens': 0.1.3
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
