@@ -117,6 +117,31 @@ it('dismisses the context menu on a primary press inside its terminal without co
   await act(async () => workspace.dispose());
 });
 
+it('dismisses a menu on fullscreen exit even when the browser consumes Escape', async () => {
+  const workspace = createWorkspace({ createTransport: () => ({ connect() {}, disconnect() {} }) });
+  workspace.createTerminal();
+  act(() => root.render(
+    <WorkspaceProvider workspace={workspace}>
+      <TerminalLayout />
+    </WorkspaceProvider>,
+  ));
+  measure();
+  const screen = container.querySelector('[data-screen]')!;
+  let fullscreen: Element | null = container;
+  Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => fullscreen });
+  try {
+    act(() => { screen.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, button: 2 })); });
+    expect(document.querySelector('[role="menu"]')).not.toBeNull();
+    fullscreen = null;
+    act(() => { document.dispatchEvent(new Event('fullscreenchange')); });
+    expect(document.querySelector('[role="menu"]')).toBeNull();
+    expect(container.querySelector('[data-screen]')).toBe(screen);
+  } finally {
+    Reflect.deleteProperty(document, 'fullscreenElement');
+    await act(async () => workspace.dispose());
+  }
+});
+
 it('leaves borrowed sessions idle and hides creation controls without a factory', async () => {
   const connect = vi.fn();
   const session = createSession({ transport: { connect, disconnect() {} } });

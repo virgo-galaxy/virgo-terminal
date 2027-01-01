@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { SessionEntry } from '../index.js';
 import { PaneMenu } from './PaneMenu.js';
 import { usePaneDrag } from './usePaneDrag.js';
+import { useWorkspaceMenu } from './useWorkspaceMenu.js';
 import { arrange, type Divider, type Rect } from './geometry.js';
 import { useSessionState, useWorkspaceContext, useWorkspaceState } from './provider.js';
 
@@ -27,7 +28,7 @@ function TerminalPane({ entry, rect, active, maximized, focusRevision, terminalP
   const { session, paneId, owned } = entry;
   const controller = paneId ? workspace.getTerminal(paneId) : null;
   const state = useSessionState(session);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { trigger, open: menuOpen, onOpenChange: setMenuOpen } = useWorkspaceMenu<HTMLDivElement>();
   const drag = usePaneDrag(controller, !maximized && state.status !== 'closing');
   const screen = useRef<Parameters<NonNullable<TerminalProps['onReady']>>[0] | null>(null);
   const host = useRef<HTMLDivElement>(null);
@@ -91,7 +92,7 @@ function TerminalPane({ entry, rect, active, maximized, focusRevision, terminalP
           setMenuOpen(open);
           if (open) activate();
         }}>
-        <ContextMenu.Trigger className="vtw-trigger" aria-label={entry.title} tabIndex={-1}
+        <ContextMenu.Trigger ref={trigger} className="vtw-trigger" aria-label={entry.title} tabIndex={-1}
           onPointerDownCapture={event => {
             // The whole screen is the trigger, so Virgo's outside-click handler excludes it.
             if (menuOpen && event.button === 0) setMenuOpen(false);

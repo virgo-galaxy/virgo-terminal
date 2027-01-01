@@ -7,6 +7,7 @@ import {
 } from './provider.js';
 import { TerminalLayout, type TerminalLayoutProps } from './TerminalLayout.js';
 import { PaneMenu } from './PaneMenu.js';
+import { useWorkspaceMenu } from './useWorkspaceMenu.js';
 
 function RenameTab({ tab, dismiss }: { tab: WorkspaceTab; dismiss(): void }) {
   const { workspace, labels } = useWorkspaceContext();
@@ -55,6 +56,8 @@ export function TerminalTabs({ children, actions }: { children: ReactNode; actio
   const { workspace, labels, requestClose } = useWorkspaceContext();
   const { tabs, activeTabId, sessions } = useWorkspaceState();
   const [editing, setEditing] = useState<string | null>(null);
+  const { trigger: backgroundTrigger, ...backgroundMenu } = useWorkspaceMenu();
+  const { trigger: moreTrigger, ...more } = useWorkspaceMenu();
   const selected = tabs.find(tab => tab.id === editing);
   const current = sessions.find(entry => entry.paneId === workspace.getActiveTerminal()?.id);
   const background = sessions.filter(entry => !entry.paneId);
@@ -90,8 +93,8 @@ export function TerminalTabs({ children, actions }: { children: ReactNode; actio
         </div>
         {actions}
         {background.length > 0 && (
-          <Menu size="small">
-            <Menu.Trigger aria-label={labels.background} variant="outline">
+          <Menu size="small" {...backgroundMenu}>
+            <Menu.Trigger ref={backgroundTrigger} aria-label={labels.background} variant="outline">
               <LayersIcon size={16} /> {background.length}
             </Menu.Trigger>
             <Menu.Content placement="bottomEnd">
@@ -99,8 +102,8 @@ export function TerminalTabs({ children, actions }: { children: ReactNode; actio
             </Menu.Content>
           </Menu>
         )}
-        <Menu size="small">
-          <Menu.Trigger aria-label={labels.more} variant="text"><EllipsisIcon size={18} /></Menu.Trigger>
+        <Menu size="small" {...more}>
+          <Menu.Trigger ref={moreTrigger} aria-label={labels.more} variant="text"><EllipsisIcon size={18} /></Menu.Trigger>
           <Menu.Content placement="bottomEnd">
             {current && <><PaneMenu entry={current} /><Menu.Separator /></>}
             <Menu.Item icon={<EditIcon />} disabled={!activeTabId} onSelect={() => setEditing(activeTabId)}>
