@@ -46,8 +46,30 @@
 }
 
 .vtw-list {
+  container: vtw-list / inline-size;
+  display: flex;
+  align-items: center;
   flex: 1;
   min-width: 0;
+}
+
+.vtw-list .vtw-tab {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.vtw-list .vtw-picker {
+  display: none;
+  flex: none;
+}
+
+@container vtw-list (max-width: 330px) {
+  .vtw-list .vtw-picker { display: inline-flex; }
+  .vtw-list .vtw-tab-list { overflow-x: hidden; scroll-snap-type: x mandatory; }
+  .vtw-list .vtw-tab { scroll-snap-align: start; }
+  .vtw-list .vtw-tab,
+  .vtw-tab [role="tab"] { width: 100%; }
+  .vtw-tab [data-slot="icon"] { display: none; }
 }
 
 .vtw-pane {

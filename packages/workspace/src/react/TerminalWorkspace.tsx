@@ -1,4 +1,4 @@
-import { EditIcon, EllipsisIcon, LayersIcon, TrashIcon } from '@virgo-design/icons';
+import { ChevronDownIcon, EditIcon, EllipsisIcon, LayersIcon, TrashIcon } from '@virgo-design/icons';
 import { Button, Dialog, Field, Form, Input, Menu, Tabs } from '@virgo-design/ui';
 import { useState, type ReactNode } from 'react';
 import type { SessionEntry, WorkspaceTab } from '../index.js';
@@ -57,6 +57,7 @@ export function TerminalTabs({ children, actions }: { children: ReactNode; actio
   const { tabs, activeTabId, sessions } = useWorkspaceState();
   const [editing, setEditing] = useState<string | null>(null);
   const { trigger: backgroundTrigger, ...backgroundMenu } = useWorkspaceMenu();
+  const { trigger: pickerTrigger, ...picker } = useWorkspaceMenu();
   const { trigger: moreTrigger, ...more } = useWorkspaceMenu();
   const selected = tabs.find(tab => tab.id === editing);
   const current = sessions.find(entry => entry.paneId === workspace.getActiveTerminal()?.id);
@@ -69,9 +70,22 @@ export function TerminalTabs({ children, actions }: { children: ReactNode; actio
       })}>
       <div className="vtw-bar">
         <div className="vtw-list">
-          <Tabs.List aria-label={labels.tabs}>
+          {tabs.length > 1 && activeTabId && (
+            <Menu size="small" className="vtw-picker" {...picker}>
+              <Menu.Trigger ref={pickerTrigger} aria-label={labels.tabs} variant="text">
+                {tabs.length} <ChevronDownIcon size={14} />
+              </Menu.Trigger>
+              <Menu.Content placement="bottomStart">
+                <Menu.RadioGroup aria-label={labels.tabs} value={activeTabId} onValueChange={id => workspace.activateTab(id)}>
+                  {tabs.map(tab => <Menu.RadioItem closeOnSelect key={tab.id} value={tab.id}>{tab.title}</Menu.RadioItem>)}
+                </Menu.RadioGroup>
+              </Menu.Content>
+            </Menu>
+          )}
+          <Tabs.List className="vtw-tab-list" aria-label={labels.tabs}>
             {tabs.map(tab => (
-              <Tabs.Tab key={tab.id} value={tab.id} closable closeLabel={labels.closeTab + ' · ' + tab.title}
+              <Tabs.Tab key={tab.id} value={tab.id} className="vtw-tab" title={tab.title}
+                closable closeLabel={labels.closeTab + ' · ' + tab.title}
                 icon={<span className="vtw-icon vtw-prompt" />}
                 onClick={event => {
                   // A pointer selects the terminal. Arrow-key navigation keeps focus in the tab list.

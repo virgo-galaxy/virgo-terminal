@@ -33,6 +33,12 @@ function measure(node: LayoutNode, bounds: Map<string, { width: number; height: 
   return size;
 }
 
+// Only change the projection. Widening the viewport restores the original axes and ratios.
+function stack(node: LayoutNode): LayoutNode {
+  if (node.type === 'pane') return node;
+  return { ...node, axis: 'y', first: stack(node.first), second: stack(node.second) };
+}
+
 /** A flat set of coordinates keeps React parents stable through tree edits. */
 export function arrange(root: LayoutNode | undefined, width: number, height: number) {
   const panes = new Map<string, Rect>();
@@ -61,8 +67,11 @@ export function arrange(root: LayoutNode | undefined, width: number, height: num
   }
 
   if (root) {
-    const minimum = measure(root, bounds);
-    width = Math.max(minimum.width, width);
+    let minimum = measure(root, bounds);
+    if (width < minimum.width && root.type === 'split') {
+      root = stack(root);
+      minimum = measure(root, bounds);
+    }
     height = Math.max(minimum.height, height);
     visit(root, { left: 0, top: 0, width, height });
   }

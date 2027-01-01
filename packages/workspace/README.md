@@ -48,6 +48,7 @@ root.render(
 - Right-click a pane or press Shift+F10 to split, maximize, restore, move or close it. The workspace overflow menu offers the same actions for the active pane. Shift+right-click leaves the browser menu available where supported.
 - Drag a divider to resize, double-click it to reset, or focus it and use arrow keys, Home and End. Alt+drag a pane onto a neighbouring edge to move it. Ordinary mouse selection stays with the terminal.
 - Double-click a tab to rename it. The status bar shows the active pane, connection, profile and dimensions.
+- On narrow screens, use the tab count to switch tabs. Panes stack vertically when the columns no longer fit. Widen the workspace to restore the original split layout.
 - Choose **Keep in background** to remove a pane while retaining its session. Open the background menu to attach the same session again.
 
 Use `locale="zh-CN"` or `labels` for workspace text. Match the app's Virgo Design `LocaleProvider` to that locale. Supply `actions` for extra toolbar controls. A `paneMenuComponent` receives the entry, controller and default menu items as children. It can compose those items with Virgo Design `Menu.Item`. A `confirmationComponent` receives the close plan, consequences, allowed choices and callbacks.
