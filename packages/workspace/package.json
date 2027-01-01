@@ -1,0 +1,84 @@
+{
+  "name": "@virgo-terminal/workspace",
+  "version": "0.1.0",
+  "description": "Headless terminal sessions and split workspaces with optional React components.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/virgo-galaxy/virgo-terminal.git",
+    "directory": "packages/workspace"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs src/react/styles.css src/react/icons",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.headless.json && tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@virgo-design/icons": "^0.1.4",
+    "@virgo-design/themes": "^0.1.3",
+    "@virgo-design/tokens": "^0.1.3",
+    "@virgo-design/ui": "^0.1.3",
+    "@virgo-terminal/react": "^0.1.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@virgo-design/icons": {
+      "optional": true
+    },
+    "@virgo-design/themes": {
+      "optional": true
+    },
+    "@virgo-design/tokens": {
+      "optional": true
+    },
+    "@virgo-design/ui": {
+      "optional": true
+    },
+    "@virgo-terminal/react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@virgo-design/icons": "0.1.6",
+    "@virgo-design/themes": "0.1.5",
+    "@virgo-design/tokens": "0.1.4",
+    "@virgo-design/ui": "0.1.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@virgo-terminal/react": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

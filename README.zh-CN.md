@@ -76,6 +76,7 @@ export function TerminalExample() {
 | --- | --- |
 | Terminal | 在交互终端中输入并查看回显。 |
 | Simulated logs | 在只读终端里查看带时间戳和 ANSI 颜色的流式日志。 |
+| 工作区 | 右键分屏、最大化、移动和关闭窗格，切换标签页，找回后台会话。[本地体验](http://127.0.0.1:3000/?view=workspace) |
 | Connect device | 从线上 Playground 使用自己 Mac 或 Windows 电脑上的 Shell。下载客户端，选好 Shell 后在客户端点击「连接」。[打开连接本机](https://terminal.virgogalaxy.com/?view=connect-device) |
 | Local Shell | 本地运行 Playground 时，通过 Vite 开发服务打开 Shell。设置抽屉会显示系统默认 Shell 和本机已安装的受支持选项。 |
 
@@ -93,6 +94,7 @@ pnpm dev
 | 目录 | 内容 |
 | --- | --- |
 | [packages/react](packages/react) | React 组件、公开的 TypeScript API、样式及测试。 |
+| [packages/workspace](packages/workspace) | 独立的 TypeScript 会话与布局 API，以及可选的 Virgo Design React 工作区组件。 |
 | [apps/playground](apps/playground) | Vite Playground、中英文接入指南和开发环境的 Shell 适配代码。 |
 | [apps/local-client](apps/local-client) | 用 Go 编写的 macOS 和 Windows 客户端，用于「连接本机」。 |
 

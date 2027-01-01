@@ -76,6 +76,7 @@ export function TerminalExample() {
 | --- | --- |
 | Terminal | Type into an interactive terminal and see the input echoed back. |
 | Simulated logs | Watch timestamped, ANSI-colored logs stream into a read-only terminal. |
+| Workspace | Right-click a terminal to split, maximize, move or close it. Switch tabs and reopen running sessions from the background menu. [Try it locally](http://127.0.0.1:3000/?view=workspace) |
 | Connect device | Use the hosted Playground with a shell on your own Mac or Windows computer. Download the desktop client, choose a shell, and click **Connect** in the client. [Open Connect device](https://terminal.virgogalaxy.com/?view=connect-device) |
 | Local Shell | When running the Playground locally, open a shell through the Vite dev server. The settings drawer lists the default shell and supported alternatives installed on the machine. |
 
@@ -93,6 +94,7 @@ Open [localhost:3000](http://127.0.0.1:3000/). Run `pnpm check` for type-checkin
 | Directory | Contents |
 | --- | --- |
 | [packages/react](packages/react) | React component, public TypeScript API, stylesheet, and tests. |
+| [packages/workspace](packages/workspace) | TypeScript session and layout APIs with optional Virgo Design React components. |
 | [apps/playground](apps/playground) | Vite Playground, bilingual guides, and the development shell adapter. |
 | [apps/local-client](apps/local-client) | Go desktop client for Connect device on macOS and Windows. |
 

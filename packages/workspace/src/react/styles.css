@@ -1,0 +1,210 @@
+.vtw-root,
+.vtw-root .vtw-tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  gap: var(--vd-spacing-8);
+}
+
+.vtw-root {
+  font: var(--vd-font-size-13)/1.4 var(--vd-font-family-sans);
+  color: var(--vd-text-primary);
+  background: var(--vd-surface-background);
+}
+
+.vtw-tabs,
+.vtw-panel,
+.vtw-viewport {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.vtw-tabs .vtw-panel {
+  display: flex;
+  padding: 0;
+  margin: 0;
+}
+
+.vtw-viewport {
+  position: relative;
+  overflow: auto;
+}
+
+.vtw-canvas {
+  position: relative;
+}
+
+.vtw-bar,
+.vtw-status,
+.vtw-error {
+  display: flex;
+  align-items: center;
+  gap: var(--vd-spacing-8);
+}
+
+.vtw-list {
+  flex: 1;
+  min-width: 0;
+}
+
+.vtw-pane {
+  position: absolute;
+  box-sizing: border-box;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--vd-shape-radius-6);
+  border: 1px solid var(--vd-border-default);
+  background: var(--vd-surface-secondary);
+  color: var(--vd-text-secondary);
+}
+
+.vtw-pane:not([hidden]) {
+  display: flex;
+}
+
+.vtw-pane[data-active] {
+  border-color: var(--vd-border-focus);
+  background: var(--vd-surface-default);
+  color: var(--vd-text-primary);
+}
+
+.vtw-pane[data-drop]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border: 2px solid var(--vd-border-focus);
+  background: color-mix(in srgb, var(--vd-border-focus) 20%, transparent);
+}
+
+.vtw-pane[data-drop="left"]::after { right: 50%; }
+.vtw-pane[data-drop="right"]::after { left: 50%; }
+.vtw-pane[data-drop="up"]::after { bottom: 50%; }
+.vtw-pane[data-drop="down"]::after { top: 50%; }
+
+.vtw-profile,
+.vtw-title {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.vtw-dot {
+  flex: 0 0 7px;
+  height: 7px;
+  background-color: var(--vd-text-secondary);
+  border-radius: 50%;
+}
+
+.vtw-dot[data-status="connected"] {
+  background-color: var(--vd-status-success-solid);
+}
+
+.vtw-dot[data-status="failed"] {
+  background-color: var(--vd-status-danger-solid);
+}
+
+.vtw-icon {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: var(--vtw-icon) center / contain no-repeat;
+}
+
+.vtw-right { --vtw-icon: url('./icons/split-right.svg'); }
+.vtw-down { --vtw-icon: url('./icons/split-down.svg'); }
+.vtw-restore { --vtw-icon: url('./icons/restore.svg'); }
+.vtw-prompt { --vtw-icon: url('./icons/terminal.svg'); }
+
+.vtw-context,
+.vtw-trigger,
+.vtw-screen {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.vtw-screen {
+  display: block;
+  padding: var(--vd-spacing-8);
+}
+
+.vtw-trigger:focus {
+  outline: none;
+}
+
+.vtw-terminal {
+  height: 100%;
+}
+
+.vtw-divider {
+  position: absolute;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.vtw-divider[aria-orientation="horizontal"] {
+  cursor: row-resize;
+}
+
+.vtw-divider:is(:hover, :active, :focus-visible) {
+  background: var(--vd-border-focus);
+  border-radius: var(--vd-shape-radius-4);
+}
+
+.vtw-status,
+.vtw-outcome {
+  padding-inline: var(--vd-spacing-8);
+  color: var(--vd-text-secondary);
+  font-size: var(--vd-font-size-12);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vtw-total {
+  margin-inline-start: auto;
+}
+
+.vtw-status {
+  container: vtw-status / inline-size;
+}
+
+@container vtw-status (max-width: 325px) {
+  .vtw-profile { display: none; }
+}
+
+@container vtw-status (max-width: 265px) {
+  .vtw-total { display: none; }
+}
+
+.vtw-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vd-spacing-12);
+  height: 100%;
+  color: var(--vd-text-secondary);
+}
+
+.vtw-impact {
+  margin: 0;
+  padding-inline-start: var(--vd-spacing-16);
+  max-height: 45dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.vtw-error {
+  background: var(--vd-surface-default);
+  color: var(--vd-status-danger-text);
+  padding: var(--vd-spacing-8);
+}

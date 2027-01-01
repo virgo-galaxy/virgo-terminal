@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CodeIcon, FileTextIcon, GithubIcon, LanguageIcon, MaximizeIcon, MonitorIcon, MonitorPlugIcon, MoonFilledIcon, SunFilledIcon } from '@virgo-design/icons';
+import { CodeIcon, FileTextIcon, GithubIcon, LanguageIcon, LayoutIcon, MaximizeIcon, MonitorIcon, MonitorPlugIcon, MoonFilledIcon, SunFilledIcon } from '@virgo-design/icons';
 import { Button, Menu, SegmentedControl } from '@virgo-design/ui';
 import terminalLogo from '@/assets/virgo-terminal-logo.svg';
 import { usePlaygroundLocale } from '@/i18n/PlaygroundLocale';
@@ -46,6 +46,7 @@ export function Toolbar({ view, onSelectExample, onConnectDevice, onFullscreen, 
       >
         <SegmentedControl.Item value="terminal" icon={<CodeIcon />}>{t('toolbar.terminal')}</SegmentedControl.Item>
         <SegmentedControl.Item value="logs" icon={<FileTextIcon />}>{t('toolbar.logs')}</SegmentedControl.Item>
+        <SegmentedControl.Item value="workspace" icon={<LayoutIcon />}>{t('toolbar.workspace')}</SegmentedControl.Item>
         {showLocalShellDemo ? (
           <SegmentedControl.Item value="shell" icon={<MonitorIcon />}>{t('toolbar.shell')}</SegmentedControl.Item>
         ) : (
@@ -92,7 +93,7 @@ export function Toolbar({ view, onSelectExample, onConnectDevice, onFullscreen, 
           </Button>
         </ToolbarTooltip>
         <TerminalPreferences
-          showShellSelection={showLocalShellDemo && view === 'shell'}
+          showShellSelection={showLocalShellDemo && (view === 'shell' || view === 'workspace')}
           preferences={preferences}
           onChange={onPreferencesChange}
           onRestoreDefaults={onRestoreDefaults}

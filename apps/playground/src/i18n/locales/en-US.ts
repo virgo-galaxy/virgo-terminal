@@ -1,5 +1,6 @@
 export const enUS = {
   'toolbar.examples': 'Playground view',
+  'toolbar.workspace': 'Workspace',
   'toolbar.terminal': 'Terminal',
   'toolbar.logs': 'Simulated logs',
   'toolbar.shell': 'Local Shell',

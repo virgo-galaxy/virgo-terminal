@@ -1,4 +1,4 @@
-import { lazy, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { usePlaygroundLocale } from '@/i18n/PlaygroundLocale';
 import { Layout } from '@/layout/Layout';
 import { ConnectDevice, ConnectDeviceGuide, type ConnectDeviceHandle } from './terminal/samples/connect-device/ConnectDevice';
@@ -9,15 +9,19 @@ import { defaultPreferences, fonts, themes, type TerminalPreferenceValues } from
 import { Toolbar } from './toolbar/Toolbar';
 import type { PlaygroundView } from './views';
 
+const WorkspaceDemo = lazy(() => import('./terminal/samples/workspace/WorkspaceDemo'));
 const Guide = lazy(() => import('./guides/Guide'));
 
 export function Playground({ initialFont }: { initialFont: TerminalPreferenceValues['font'] }) {
   const [deviceTicket] = useState(readDeviceTicket);
   const [view, setView] = useState<PlaygroundView>(() => {
     const requestedDevice = new URLSearchParams(window.location.search).get('view') === 'connect-device';
-    return deviceTicket || requestedDevice ? 'connect-device' : 'terminal';
+    if (deviceTicket || requestedDevice) return 'connect-device';
+    return new URLSearchParams(window.location.search).get('view') === 'workspace' ? 'workspace' : 'terminal';
   });
   const { locale } = usePlaygroundLocale();
+  const isWorkspace = view === 'workspace';
+  const [workspaceStarted, setWorkspaceStarted] = useState(isWorkspace);
   const isConnectDevice = view === 'connect-device';
   const content = useRef<HTMLDivElement>(null);
   const terminalPane = useRef<HTMLDivElement>(null);
@@ -51,6 +55,7 @@ export function Playground({ initialFont }: { initialFont: TerminalPreferenceVal
   function selectExample(nextView: PlaygroundView) {
     content.current?.scrollTo(0, 0);
     setView(nextView);
+    if (nextView === 'workspace') setWorkspaceStarted(true);
     if (nextView === 'shell' && !shellSession) startShell();
   }
 
@@ -71,10 +76,10 @@ export function Playground({ initialFont }: { initialFont: TerminalPreferenceVal
           onRestoreDefaults={() => setPreferences({ ...defaultPreferences, font: initialFont })}
         />
       )}
-      guide={isConnectDevice ? <ConnectDeviceGuide /> : <Guide view={view} locale={locale} />}
+      guide={isWorkspace ? null : isConnectDevice ? <ConnectDeviceGuide /> : <Guide view={view} locale={locale} />}
       guideKey={view}
       stacked={isConnectDevice}
-      terminalStyle={{ backgroundColor: isConnectDevice ? undefined : appearance.theme.background }}
+      terminalStyle={{ backgroundColor: isConnectDevice || isWorkspace ? undefined : appearance.theme.background }}
       terminal={(
         <>
           <Terminal
@@ -84,6 +89,11 @@ export function Playground({ initialFont }: { initialFont: TerminalPreferenceVal
             shellSession={shellSession}
             onRestartShell={startShell}
           />
+          {workspaceStarted && (
+            <Suspense fallback={null}>
+              <WorkspaceDemo visible={isWorkspace} options={demoTerminalProps} shellId={preferences.shellId} />
+            </Suspense>
+          )}
           <ConnectDevice
             ref={device}
             options={demoTerminalProps}

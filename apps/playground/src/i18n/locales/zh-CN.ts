@@ -2,6 +2,7 @@ import type { MessageKey } from './en-US';
 
 export const zhCN: Record<MessageKey, string> = {
   'toolbar.examples': '切换演示',
+  'toolbar.workspace': '工作区',
   'toolbar.terminal': '终端',
   'toolbar.logs': '模拟日志',
   'toolbar.shell': '本地 Shell',

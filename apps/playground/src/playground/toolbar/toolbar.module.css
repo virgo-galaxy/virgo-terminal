@@ -11,7 +11,16 @@
   max-inline-size: 100%;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 540px) {
+  .toolbar .examples [data-segment-value]:not(:has(:checked)) [data-slot='label'] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 400px) {
   .toolbar .examples {
     --vd-control-small-padding-inline: var(--vd-spacing-4);
     --segmented-icon-size: var(--vd-sizing-12);
