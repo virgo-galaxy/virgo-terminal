@@ -5,9 +5,7 @@ import { App } from '@/app/App';
 import { defaultFontSize } from '@/playground/toolbar/preferences/preferences';
 import '@virgo-design/fonts/sans/inter.css';
 import '@virgo-design/fonts/mono/jetbrains-mono.css';
-import '@virgo-design/tokens/styles.css';
 import '@virgo-design/themes/virgo.css';
-import '@virgo-design/ui/styles.css';
 import '@virgo-terminal/react/styles.css';
 import './style.css';
 
